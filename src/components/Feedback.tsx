@@ -1,0 +1,5 @@
+import {Link} from 'react-router-dom';
+export function Carregando(){return <div className="estado" role="status"><span className="spinner"/> Carregando...</div>;}
+export function Erro({mensagem,repetir}:{mensagem:string;repetir?:()=>void}){return <div role="alert" className="alerta erro">{mensagem}{repetir&&<button type="button" className="btn secundario" onClick={repetir}>Tentar novamente</button>}</div>;}
+export function Vazio({filtrado,limpar}:{filtrado:boolean;limpar:()=>void}){return <div className="estado"><h3>{filtrado?'Nenhum resultado encontrado':'Nenhum produto cadastrado'}</h3><p>{filtrado?'Tente alterar os filtros.':'Cadastre o primeiro produto para começar.'}</p>{filtrado?<button className="btn secundario" onClick={limpar}>Limpar filtros</button>:<Link className="btn primario" to="/produtos/novo">Cadastrar produto</Link>}</div>;}
+export function NaoEncontrado(){return <div className="painel estado"><h2>Registro não encontrado</h2><p>O produto solicitado não existe ou foi excluído.</p><Link className="btn primario" to="/">Voltar aos produtos</Link></div>;}

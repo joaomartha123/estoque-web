@@ -1,0 +1,1 @@
+export function EstoqueStatus({quantidade}:{quantidade:number}){return <span className={`status ${quantidade===0?'zerado':quantidade<5?'baixo':'normal'}`}>{quantidade===0?'Sem estoque':quantidade<5?'Estoque baixo':'Disponível'}</span>;}

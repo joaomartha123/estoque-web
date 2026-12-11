@@ -1,0 +1,5 @@
+import {Link} from 'react-router-dom';
+import type {Produto} from '../types/produto';
+import {moeda} from '../utils/formato';
+import {EstoqueStatus} from './EstoqueStatus';
+export function TabelaProdutos({produtos,excluir,bloqueado}:{produtos:Produto[];excluir:(p:Produto)=>void;bloqueado:boolean}){return <div className="tabela-scroll"><table><thead><tr><th>Produto / SKU</th><th>Categoria</th><th>Preço</th><th>Quantidade</th><th>Situação</th><th>Ações</th></tr></thead><tbody>{produtos.map(p=><tr key={p.id}><td data-label="Produto"><strong>{p.nome}</strong><small className="sku">{p.sku}</small></td><td data-label="Categoria">{p.categoria}</td><td data-label="Preço">{moeda(p.preco)}</td><td data-label="Quantidade">{p.quantidade} un.</td><td data-label="Situação"><EstoqueStatus quantidade={p.quantidade}/></td><td data-label="Ações"><div className="acoes"><Link to={`/produtos/${p.id}`} className="acao">Ver</Link><Link to={`/produtos/${p.id}/editar`} className="acao">Editar</Link><button type="button" className="acao excluir" disabled={bloqueado} onClick={()=>excluir(p)}>Excluir</button></div></td></tr>)}</tbody></table></div>;}

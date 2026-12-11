@@ -1,0 +1,8 @@
+import {BrowserRouter,Link,NavLink,Route,Routes} from 'react-router-dom';
+import {useProdutos} from './hooks/useProdutos';
+import {ProdutosPage} from './pages/ProdutosPage';
+import {CadastroPage} from './pages/CadastroPage';
+import {EdicaoPage} from './pages/EdicaoPage';
+import {DetalhesPage} from './pages/DetalhesPage';
+function Sistema(){const estoque=useProdutos();return <><header className="topo"><div className="topo-interno"><Link className="marca" to="/"><span className="logo">▦</span><span>Estoque<strong>Fácil</strong><small>Gestão de produtos</small></span></Link><nav aria-label="Navegação principal"><NavLink to="/" end>Produtos</NavLink><NavLink to="/produtos/novo">Novo cadastro</NavLink></nav></div></header><main>{estoque.sucesso&&<div className="alerta sucesso" role="status"><span>{estoque.sucesso}</span><button className="fechar" aria-label="Fechar mensagem" onClick={estoque.limparSucesso}>×</button></div>}<Routes><Route path="/" element={<ProdutosPage estoque={estoque}/>}/><Route path="/produtos" element={<ProdutosPage estoque={estoque}/>}/><Route path="/produtos/novo" element={<CadastroPage estoque={estoque}/>}/><Route path="/produtos/:id/editar" element={<EdicaoPage estoque={estoque}/>}/><Route path="/produtos/:id" element={<DetalhesPage/>}/><Route path="*" element={<div className="estado"><h1>Página não encontrada</h1><Link className="btn primario" to="/">Voltar ao início</Link></div>}/></Routes></main><footer>Estoque Fácil · Sistema de gerenciamento de produtos e estoque</footer></>;}
+export default function App(){return <BrowserRouter><Sistema/></BrowserRouter>;}
